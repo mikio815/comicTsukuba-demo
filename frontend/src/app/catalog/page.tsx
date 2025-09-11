@@ -18,7 +18,7 @@ export default function Page() {
             id: "1",
             space: 12,
             name: "サークルA",
-            description: "これはサークルAの説明です。",
+            description: "これはサークルAの説明です。¥nこれはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。v",
             tags: [
                 {
                     id: "1",
@@ -31,6 +31,18 @@ export default function Page() {
                     name: "小説",
                     bgColor: "#fef3c7",
                     fgColor: "#854d0e",
+                },
+                {
+                    id: "5",
+                    name: "1日目",
+                    bgColor: "#ede9fe",
+                    fgColor: "#5b21b6",
+                },
+                {
+                    id: "6",
+                    name: "2日目",
+                    bgColor: "#ede9fe",
+                    fgColor: "#5b21b6",
                 }
             ]
         },
@@ -51,6 +63,12 @@ export default function Page() {
                     name: "イラスト",
                     bgColor: "#ffe4e6",
                     fgColor: "#9f1239",
+                },
+                {
+                    id: "6",
+                    name: "2日目",
+                    bgColor: "#ede9fe",
+                    fgColor: "#5b21b6",
                 }
             ]
         }
