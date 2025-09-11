@@ -16,12 +16,12 @@ export function BoothInfoCard({ data, alwaysExpanded = false }: { data: BoothDat
             <div className="flex flex-col flex-grow h-fit gap-3 transition-all duration-300">
                 <div className="flex min-h-14 flex-col justify-between">
                     <div className="flex flex-row gap-1 items-center">
-                        <div className="w-6 h-6 flex items-center bg-[#00C1D4] rounded-full justify-center">
+                        <div className="w-6 h-6 min-w-6 flex items-center bg-[#00C1D4] rounded-full justify-center">
                             <span className="text-[0.9375rem] text-white font-bold">
-                                {data.space}
+                                {data.space ?? "委"}
                             </span>
                         </div>
-                        <span className="font-bold text-lg">
+                        <span className="font-bold text-lg flex-grow">
                             {data.name}
                         </span>
                     </div>

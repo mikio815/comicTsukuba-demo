@@ -8,73 +8,44 @@ import { BoothTagBadge } from "./_components/BoothTagBadge";
 import { BoothData } from "./models/boothData";
 import { BoothTagData } from "./models/boothTagData";
 
+import { boothList } from "../boothData.json";
+
 export default function Page() {
     const [showFilterMenu, setShowFilterMenu] = useState(false);
     const [filterTags, setFilterTags] = useState<BoothTagData[]>([]);
     const [filterInput, setFilterInput] = useState("");
 
-    const dummyDataList: BoothData[] = [
-        {
-            id: "1",
-            space: 12,
-            name: "サークルA",
-            description: "これはサークルAの説明です。¥nこれはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。これはサークルAの説明です。v",
-            tags: [
-                {
-                    id: "1",
-                    name: "出展",
-                    bgColor: "#cffafe",
-                    fgColor: "#155e75",
-                },
-                {
-                    id: "3",
-                    name: "小説",
-                    bgColor: "#fef3c7",
-                    fgColor: "#854d0e",
-                },
-                {
-                    id: "5",
-                    name: "1日目",
-                    bgColor: "#ede9fe",
-                    fgColor: "#5b21b6",
-                },
-                {
-                    id: "6",
-                    name: "2日目",
-                    bgColor: "#ede9fe",
-                    fgColor: "#5b21b6",
-                }
-            ]
-        },
-        {
-            id: "2",
-            space: 7,
-            name: "サークルB",
-            description: "これはサークルBの説明です。",
-            tags: [
-                {
-                    id: "2",
-                    name: "委託",
-                    bgColor: "#cffafe",
-                    fgColor: "#155e75",
-                },
-                {
-                    id: "4",
-                    name: "イラスト",
-                    bgColor: "#ffe4e6",
-                    fgColor: "#9f1239",
-                },
-                {
-                    id: "6",
-                    name: "2日目",
-                    bgColor: "#ede9fe",
-                    fgColor: "#5b21b6",
-                }
-            ]
+    const dataList: BoothData[] = boothList.map((booth) => ({
+        id: booth.id,
+        space: booth.participant.day1.type === "booth"
+            ? booth.participant.day1.spaceNum
+            : (booth.participant.day2.type === "booth"
+                ? booth.participant.day2.spaceNum
+                : undefined),
+        name: booth.name,
+        description: "ここに説明文が入ります。この文章はダミーです。この文章はダミーです。この文章はダミーです。",
+        tags: [
+            ...(booth.participant.day2.type == "none" ? [{
+                id: "90",
+                name: "1日目のみ",
+                bgColor: "#fee2e2",
+                fgColor: "#991919",
+            }] : []),
+        ]
+    })).sort((a, b) => {
+        if (a.space === undefined && b.space === undefined) {
+            return a.name.localeCompare(b.name);
         }
-    ]
+        if (a.space === undefined) {
+            return 1;
+        }
+        if (b.space === undefined) {
+            return -1;
+        }
+        return a.space - b.space;
+    });
 
-    const filteredDataList = dummyDataList.filter((data) => {
+    const filteredDataList = dataList.filter((data) => {
         return filterTags.every((tag) => data.tags.some((t) => t.id === tag.id))
     }).filter((data) => {
         if (filterInput.trim() === "") {
@@ -127,9 +98,15 @@ export default function Page() {
                                         key="filter-menu">
 
                                         {
-                                            dummyDataList.flatMap((data) => data.tags)
-                                                .sort((a, b) => a.id.localeCompare(b.id))
+                                            dataList.flatMap((data) => data.tags)
+                                                .reduce((acc, tag) => { // 同一要素を押しつぶし
+                                                    if (!acc.some((t) => t.id === tag.id)) {
+                                                        acc.push(tag);
+                                                    }
+                                                    return acc;
+                                                }, [] as BoothTagData[])
                                                 .filter((tag) => !filterTags.some((t) => t.id === tag.id))
+                                                .sort((a, b) => a.id.localeCompare(b.id))
                                                 .map((tag) => (
                                                     <button onClick={() => setFilterTags([...filterTags, tag])} key={tag.id}>
                                                         <BoothTagBadge data={tag} />
@@ -142,7 +119,7 @@ export default function Page() {
                         }
                     </div>
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {
                         filteredDataList.map((data) => (
                             <div className="col-span-1 md:hidden" key={data.id} >

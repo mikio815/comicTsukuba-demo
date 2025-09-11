@@ -2,7 +2,7 @@ import { BoothTagData } from "./boothTagData";
 
 export type BoothData = {
     id: string;
-    space: number;
+    space?: number;
     name: string;
     description: string;
     tags: BoothTagData[];
