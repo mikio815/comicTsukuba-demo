@@ -4,10 +4,10 @@ import { LucidePlus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { BoothInfoCard } from "./_components/BoothInfoCard";
-import { BoothTagBadge } from "./_components/BoothTagBadge";
 import { BoothData } from "./models/boothData";
 import { BoothTagData } from "./models/boothTagData";
 
+import { Badge } from "@/components/common/Badge";
 import { boothList } from "../boothData.json";
 
 export default function Page() {
@@ -84,7 +84,9 @@ export default function Page() {
                         {
                             filterTags.map((tag) => (
                                 <button key={tag.id} onClick={() => setFilterTags(filterTags.filter((t) => t.id !== tag.id))}>
-                                    <BoothTagBadge key={tag.id} data={tag} />
+                                    <Badge bgColor={tag.bgColor} fgColor={tag.fgColor}>
+                                        {tag.name}
+                                    </Badge>
                                 </button>
                             ))
                         }
@@ -109,7 +111,9 @@ export default function Page() {
                                                 .sort((a, b) => a.id.localeCompare(b.id))
                                                 .map((tag) => (
                                                     <button onClick={() => setFilterTags([...filterTags, tag])} key={tag.id}>
-                                                        <BoothTagBadge data={tag} />
+                                                        <Badge bgColor={tag.bgColor} fgColor={tag.fgColor}>
+                                                            {tag.name}
+                                                        </Badge>
                                                     </button>
                                                 ))
                                         }

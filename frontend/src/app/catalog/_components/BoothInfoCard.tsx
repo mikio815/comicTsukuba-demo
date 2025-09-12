@@ -1,10 +1,10 @@
 "use client";
 
+import { Badge } from "@/components/common/Badge";
 import { LucideChevronLeft } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { JSX, useState } from "react";
 import { BoothData } from "../models/boothData";
-import { BoothTagBadge } from "./BoothTagBadge";
 
 export function BoothInfoCard({ data, alwaysExpanded = false }: { data: BoothData, alwaysExpanded?: boolean }): JSX.Element {
     const [isExpanded, setIsExpanded] = useState(alwaysExpanded);
@@ -28,7 +28,9 @@ export function BoothInfoCard({ data, alwaysExpanded = false }: { data: BoothDat
                     <div className="flex flex-row gap-2 flex-wrap">
                         {
                             data.tags.map((tag) => (
-                                <BoothTagBadge key={tag.id} data={tag} />
+                                <Badge key={tag.id} bgColor={tag.bgColor} fgColor={tag.fgColor}>
+                                    {tag.name}
+                                </Badge>
                             ))
                         }
                     </div>
