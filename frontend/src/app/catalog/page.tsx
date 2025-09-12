@@ -31,7 +31,10 @@ export default function Page() {
                 bgColor: "#fee2e2",
                 fgColor: "#991919",
             }] : []),
-        ]
+        ],
+        links: {
+            x_id: "example"
+        }
     })).sort((a, b) => {
         if (a.space === undefined && b.space === undefined) {
             return a.name.localeCompare(b.name);

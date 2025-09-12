@@ -57,10 +57,49 @@ export function BoothInfoCard({ data, alwaysExpanded = false }: { data: BoothDat
                     exit={{ opacity: 0, height: 0, paddingTop: 0, y: "0.75rem" }}
                     transition={{ duration: 0.15 }}
                     key={data.id}>
-                    {data.description}
+                    <DetailsBlock data={data} />
                 </motion.div>
                 }
             </AnimatePresence>
+        </div>
+    );
+}
+
+function DetailsBlock({ data }: { data: BoothData }): JSX.Element {
+    return (
+        <div className="w-full h-fit flex flex-col gap-1">
+            <div className="text-sm text-gray-600">
+                {data.description}
+            </div>
+            {
+                (data.links.x_id || data.links.instagram_id || data.links.website)
+                && <div className="w-full h-fit flex flex-row gap-2">
+                    {
+                        data.links.x_id && (
+                            <a href={`https://x.com/${data.links.x_id}`} target="_blank" rel="noopener noreferrer"
+                                className="text-sm text-blue-500 underline">
+                                {`X: @${data.links.x_id}`}
+                            </a>
+                        )
+                    }
+                    {
+                        data.links.instagram_id && (
+                            <a href={`https://www.instagram.com/${data.links.instagram_id}`} target="_blank" rel="noopener noreferrer"
+                                className="text-sm text-blue-500 underline">
+                                {`Instagram: @${data.links.instagram_id}`}
+                            </a>
+                        )
+                    }
+                    {
+                        data.links.website && (
+                            <a href={data.links.website.toString()} target="_blank" rel="noopener noreferrer"
+                                className="text-sm text-blue-500 underline">
+                                Website
+                            </a>
+                        )
+                    }
+                </div>
+            }
         </div>
     );
 }
